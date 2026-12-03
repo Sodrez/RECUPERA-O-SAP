@@ -18,12 +18,12 @@ module.exports = {
 
     // CRUD
     // CREATE
-    criarUsuario: async (nome, email, senha, perfil) =>{
+    criarUsuario: async (nome, email, senha, ) =>{
         // VARIÁVEL PRA GUARDAR O COMANDO SQL
-        const sql = ` INSERT INTO tb_usuarios (nome, email, senha, perfil)
-                      VALUES (?, ?, ?, ?)`
+        const sql = ` INSERT INTO usuarios (nome, email, senha )
+                      VALUES (?, ?, ?)`
         // EXECUTA O SQL
-        const [resultado] = await db.execute(sql, [nome, email, senha, perfil])
+        const [resultado] = await db.execute(sql, [nome, email, senha ])
 
         // RETORNA PRO CONTROLLER O RESULTADO
         return resultado.insertId
@@ -31,7 +31,7 @@ module.exports = {
     // READ
     listarUsuarios: async () => {
         // VARIÁVEL PRA GUARDAR O COMANDO SQL
-        const sql = `SELECT * FROM tb_usuarios `
+        const sql = `SELECT * FROM usuarios `
 
         // EXECUTA O SQL
         const [linhas] = await db.execute(sql)
@@ -40,13 +40,13 @@ module.exports = {
         return linhas
     },
     // UPDATE
-    atualizarUsuario: async (id, nome, email, senha, perfil) =>{
+    atualizarUsuario: async (id, nome, email, senha, ) =>{
         // VARIÁVEL PRA GUARDAR O COMANDO SQL 
         const sql = `UPDATE tb_usuarios
-                     SET nome = ?, email = ?, senha = ?, perfil = ?
+                     SET nome = ?, email = ?, senha = ?
                      WHERE id_usuario = ?`
         // EXECUTA O SQL
-        const [resultado] = await db.execute(sql, [nome, email, senha, perfil, id])
+        const [resultado] = await db.execute(sql, [nome, email, senha, id])
         // RETORNA PRO CONTROLLER O RESULTADO
         return resultado.affectedRows
     },
@@ -54,7 +54,7 @@ module.exports = {
     // DELETE
     deletarUsuario: async (id) => {
         // VARIÁVEL PRA GUARDAR O COMANDO SQL 
-        const sql = `DELETE FROM tb_usuarios WHERE id_usuario = ?`
+        const sql = `DELETE FROM usuarios WHERE id_usuario = ?`
         // EXECUTA O SQL
         const [resultado] = await db.execute(sql, [id])
         // RETORNA PRO CONTROLLER O RESULTADO
@@ -63,7 +63,7 @@ module.exports = {
     // EDITAR
     buscarPorId: async (id) => {
         // VARIÁVEL PRA GUARDAR O COMANDO SQL 
-        const sql = `SELECT * FROM tb_usuarios WHERE id_usuario = ?`
+        const sql = `SELECT * FROM usuarios WHERE id_usuario = ?`
         // EXECUTA O SQL
         const [resultado] = await db.execute(sql, [id])
         // RETORNA PRO CONTROLLER O RESULTADO

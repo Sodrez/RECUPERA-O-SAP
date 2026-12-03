@@ -43,10 +43,10 @@ module.exports = {
     criar: async (req, res) =>{
         try{
             // COLETA AS INFORMAÇÕES DO BODY DA REQUISIÇÃO
-            const { nome, email, senha, perfil } = req.body
+            const { nome, email, senha} = req.body
 
             // PASSA AS INFORMAÇÕES PRO MODEL
-            await usuarioModels.criarUsuario(nome, email, senha, perfil)
+            await usuarioModels.criarUsuario(nome, email, senha)
 
             // REDIRECIONA PARA A PÁGINA DE LISTA DE USUÁRIO
             res.redirect("/usuarios")
@@ -116,10 +116,10 @@ module.exports = {
         const idDaUrl = req.params.id
 
         // COLETA AS INFORMAÇÕES DO BODY DA REQUISIÇÃO
-        const { nome, email, senha, perfil } = req.body
+        const { nome, email, senha } = req.body
 
         // PASSA AS INFORMAÇÕES PRO MODEL
-        await usuarioModels.atualizarUsuario(idDaUrl, nome, email, senha, perfil)
+        await usuarioModels.atualizarUsuario(idDaUrl, nome, email, senha)
 
         // REDIRECIONA PARA A PÁGINA DE LISTA DE USUÁRIO
         res.redirect("/usuarios")    

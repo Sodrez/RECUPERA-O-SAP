@@ -9,8 +9,8 @@ module.exports = {
     // CREATE
     criarPet: async (nome, especie, raca, tutor_id) =>{
         // VARIÁVEL PRA GUARDAR O COMANDO SQL
-        const sql = ` INSERT INTO pets (nome, especie, raca, tutor_id)
-                      VALUES (?, ?, ?, ?)`
+        const sql = ` INSERT INTO pets (nome, especie, raca, tutor)
+                      VALUES (?, ?, ?, ?);`
         // EXECUTA O SQL
         const [resultado] = await db.execute(sql, [nome, especie, raca, tutor_id])
 
@@ -23,7 +23,7 @@ listarPets: async () => {
     // VARIÁVEL PRA GUARDAR O COMANDO SQL
     const sql = `SELECT pets.*, tutores.nome AS tutor
                  FROM pets
-                 JOIN tutores ON pets.tutor_id = tutores.id`
+                 JOIN tutores ON pets.tutor = tutores.id`
 
     // EXECUTA O SQL
     const [linhas] = await db.execute(sql)

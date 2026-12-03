@@ -47,18 +47,47 @@ app.get("/login", (req, res) => {
 
 // CRIAÇÃO DAS ROTAS
 // IMPORTAR AS ROTAS DE USUÁRIO
+// IMPORTAR AS ROTAS DE USUÁRIO
 const usuarioRoutes = require("./routes/usuarioRoutes.js")
 app.use("/usuarios", usuarioRoutes)
 
+// IMPORTAR AS ROTAS DE TUTORES
+const tutorRoutes = require("./routes/tutorRoutes.js")
+app.use("/tutores", tutorRoutes)
+
 // ROTAS PÚBLICAS
 app.get("/", (req, res) => {
+    if (!req.session.usuario) {
+        return res.redirect("/login")
+    }
+
     res.render('index')
 })
 
+// IMPORTAR AS ROTAS DE PETS
+const petRoutes = require("./routes/petRoutes.js")
+app.use("/pets", petRoutes)
 
+// ROTAS DE AGENDAMENTOS
+const agendamentoRoutes = require("./routes/agendamentoRoutes.js")
+
+app.use("/agendamentos", agendamentoRoutes)
+
+// ENCERRAR A SESSÃO DO USUÁRIO
+app.get("/logout", (req, res) => {
+
+    req.session.destroy(() => {
+
+        res.redirect("/login")
+
+    })
+
+})
 
 // TRAZ AS CONFIGURAÇÕES DO BANCO
 const pool = require("./config/db.js");
+
+
 
 // FORÇA A CONEXÃO COM O BANCO
 (async () =>{

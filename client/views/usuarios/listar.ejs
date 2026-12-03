@@ -19,7 +19,7 @@
                     <th scope="col"> Nome </th>
                     <th scope="col"> Email </th>
                     <th scope="col"> Senha </th>
-                    <th scope="col"> Perfil </th>
+                    
                     <th scope="col"> Ações </th>
                 </tr>
             </thead>
@@ -30,15 +30,15 @@
                     <!-- listaUsuarios - lista vinda do banco -->
                     <!-- user - cada indice da lista "listaUsuarios" -->
                      <tr>
-                        <td> <%= user.id_usuario %>  </td>
+                        <td> <%= user.id %>  </td>
                         <td> <%= user.nome %> </td>
                         <td> <%= user.email %> </td>
                         <td> <%= user.senha %> </td>
-                        <td> <%= user.perfil %> </td>
+                        
                         <!-- BOTÕES DE AÇÕES -->
                         <td class="d-flex justify-content-center gap-3">
                             <!-- BOTÃO DE EDITAR -->
-                            <a href="usuarios/editar/<%= user.id_usuario %>">
+                            <a href="usuarios/editar/<%= user.id %>">
                                 <button class="btn-solid theme-warning"> 
                                     Editar 
                                 </button>
@@ -46,7 +46,7 @@
 
                             <!-- BOTÃO DE EXCLUIR -->
                             <form 
-                                action="usuarios/deletar/<%= user.id_usuario %>" method="post"
+                                action="usuarios/deletar/<%= user.id %>" method="post"
                                 onsubmit="return confirm('Deseja realmente excluir esse usuário?')">
                                 <button type="submit" class="btn-solid theme-danger"> Excluir </button>
                             </form>
